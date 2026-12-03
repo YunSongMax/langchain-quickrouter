@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-quickrouter"
+version = "0.1.0"
+description = "QuickRouter Chat Completions integration for LangChain Python."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["langchain", "quickrouter", "chat-completions"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Typing :: Typed",
+]
+dependencies = [
+  "langchain-openai>=1.7.4,<2",
+  "langchain-core>=1.7.7,<2",
+  "pydantic>=2.7.4,<3",
+]
+
+[project.urls]
+Repository = "https://github.com/YunSongMax/langchain-quickrouter"
+Documentation = "https://github.com/YunSongMax/langchain-quickrouter#readme"
+Issues = "https://github.com/YunSongMax/langchain-quickrouter/issues"
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.3,<2",
+  "httpx>=0.28,<1",
+  "mypy>=1.19,<3",
+  "pytest>=8.4,<10",
+  "ruff>=0.14,<1",
+  "twine>=6,<8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/langchain_quickrouter"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/LICENSE",
+  "/README.md",
+  "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+plugins = ["pydantic.mypy"]
