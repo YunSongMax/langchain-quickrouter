@@ -2,6 +2,8 @@
 
 `langchain-quickrouter` provides `ChatQuickRouter`, a LangChain chat model for QuickRouter's OpenAI-compatible Chat Completions endpoint. It requires Python 3.10 or later.
 
+**Resources:** [QuickRouter API Gateway](https://quickrouter.ai) · [Live Model Catalog & Pricing](https://quickrouter.ai/models) · [QuickRouter Switch One-Click Setup (19 Clients)](https://doc.quickrouter.ai/docs/tutorial-quickstart-tool.html) · [Antigravity & Client Setup Docs](https://doc.quickrouter.ai/docs/tutorial-antigravity.html)
+
 ## Install and configure
 
 ```sh
